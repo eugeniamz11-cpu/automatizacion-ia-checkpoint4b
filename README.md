@@ -4,7 +4,7 @@ Workflow de n8n que conecta el agente del proyecto integrador con tres herramien
 
 ## Credenciales conectadas
 
-Slak OAuth2 API - HubSpot OAuth2 API - Gmail Oauth2 API (CAPTURAS CREDENCIALES ENTREGA 4.png)
+![ Slak OAuth2 API - HubSpot OAuth2 API - Gmail Oauth2 API] (CAPTURAS CREDENCIALES ENTREGA 4.png)
 
 | Rol | Herramienta | Autenticación | Para qué se usa |
 |---|---|---|---|
