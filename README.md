@@ -17,7 +17,6 @@ Workflow de n8n que conecta el agente del proyecto integrador con tres herramien
 - Gmail: solo se usan los nodos Gmail Trigger (lectura) y Create Draft. Nunca se usa la operación Send.
 - HubSpot: solo operaciones sobre contactos (Search y Create or Update).
 - Slack: solo se publican mensajes en un único canal.
-- Permisos que otorga cada autorización: acceso completo.
 
 ## Arquitectura de la rama de correo
 
