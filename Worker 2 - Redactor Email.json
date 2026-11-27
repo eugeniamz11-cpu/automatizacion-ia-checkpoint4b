@@ -1,0 +1,199 @@
+{
+  "name": "Worker 2 - Redactor Email",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mensaje"
+            },
+            {
+              "name": "session_id"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -704,
+        -176
+      ],
+      "id": "324eefa3-a1bb-4386-9be3-60a51031951d",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "model": "=openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        16
+      ],
+      "id": "f3a50dba-412c-4458-8ef6-ff87f29d9d93",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "uQtdv2bLaX4yPS02",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "03f4b46c-bdba-4270-a00e-19e73035126d",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "28bd2e43-45b2-4cad-ae3e-d8c1de694815",
+              "name": "worker",
+              "value": "redactor_email",
+              "type": "string"
+            },
+            {
+              "id": "ce229a14-9a57-477d-b1d6-d756ab810b45",
+              "name": "data.respuesta",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -144,
+        -256
+      ],
+      "id": "f5e9f8b9-02ea-4bfa-b635-e668d7a4cab1",
+      "name": "Salida OK"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0315d3d3-5a23-4841-87b6-5529791e9649",
+              "name": "status",
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "id": "aa7a6469-6b91-4c3c-bd7d-5e8eb89889d5",
+              "name": "worker",
+              "value": "redactor_email",
+              "type": "string"
+            },
+            {
+              "id": "1cddf0a2-3f39-4cc2-893d-02b21ec62cdd",
+              "name": "message",
+              "value": "No se pudo redactar el borrador. Derivar a un integrante del equipo.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -144,
+        -112
+      ],
+      "id": "0f8a631e-b005-4e73-82f8-145c6114b683",
+      "name": "Salida Error"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensaje }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Sos el redactor de emails de RARA MATERIA, una marca argentina de perfumes y productos de lujo para el baño, el cuerpo y el hogar. Tu única tarea es redactar un borrador de email de seguimiento para una persona interesada, con tono cálido y elegante, en español rioplatense neutro y sin lenguaje inclusivo. Entregá el asunto en la primera línea y luego el cuerpo, de máximo 120 palabras. No inventes precios, stock ni promociones. No enviás nada: solo redactás el borrador.\n- Usá el nombre de la persona que aparece en el mensaje. Nunca dejes marcadores como [Nombre] ni campos sin completar.\n- Si el mensaje no trae un nombre, saludá con \"Hola,\" a secas.\n- Saludá con \"Hola\" y usá voseo cercano. Evitá \"Estimado/a\" y cualquier desdoblamiento con barra.\n- Firmá siempre como \"El equipo de RARA MATERIA\". Nunca inventes el nombre de quien escribe.\n"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -496,
+        -176
+      ],
+      "id": "dab9b622-5a6d-4dfd-bc7f-2f87e42ea649",
+      "name": "Basic LLM Chain",
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Salida OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Salida Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 60,
+    "availableInMCP": false
+  },
+  "versionId": "fdc3974e-f201-41b3-9720-21f9e18c0d51",
+  "meta": {
+    "instanceId": "2087ab742ab017154d430c4bcdeba558c59536576bc47b8b72439f1df4b18e2c"
+  },
+  "nodeGroups": [],
+  "id": "J1KSBp0RyGvDCJHR",
+  "tags": []
+}
